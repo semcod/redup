@@ -29,7 +29,7 @@ from redup.mcp import (
     json_safe,
     parse_extensions,
     resolve_path,
-    run_server,
+    run_server as _run_mcp_server,
 )
 from redup.mcp import (
     TOOL_SCHEMA_REDUP as MCP_TOOL_SCHEMA_REDUP,
@@ -48,7 +48,17 @@ handle_tools_list = handle_tools_list
 handle_tools_call = handle_tools_call
 handle_request = handle_request
 handle_initialize = handle_initialize
-run_server = run_server
+
+
+def run_server(argv: list[str] | None = None) -> None:
+    """Run the MCP server or print version when invoked with --version."""
+    args = sys.argv[1:] if argv is None else argv
+    if any(flag in args for flag in ("--version", "-V")):
+        from redup import __version__
+
+        print(f"redup-mcp {__version__}")
+        return
+    _run_mcp_server()
 
 def _build_legacy_tool_schema() -> dict[str, Any]:
     """Build legacy tool schema format for backward compatibility."""
