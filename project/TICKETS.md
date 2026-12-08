@@ -31,4 +31,5 @@ New identities are reserved exclusively by project/new-ticket.sh.
 | **ticket-027** | [`README.md`](./ticket-027/README.md) | - | - | - | - | - |
 | **ticket-029** | [`README.md`](./ticket-029/README.md) | - | - | - | - | - |
 | **ticket-031** | [`README.md`](./ticket-031/README.md) | - | - | - | - | - |
+| **ticket-032** | [`README.md`](./ticket-032/README.md) | - | - |  [`ai-antigravity.md`](./ticket-032/ai-antigravity.md) | - | - |
 <!-- AUTO:TICKET_INDEX:END -->

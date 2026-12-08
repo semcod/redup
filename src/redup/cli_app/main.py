@@ -32,8 +32,25 @@ app = typer.Typer(
 app.add_typer(quality_app, name="quality", help="Run local quality gates")
 
 
+def _version_callback(value: bool) -> None:
+    if value:
+        from redup import __version__
+
+        typer.echo(f"redup {__version__}")
+        raise typer.Exit()
+
+
 @app.callback()
-def _main_callback() -> None:
+def _main_callback(
+    version: bool = typer.Option(
+        False,
+        "--version",
+        "-V",
+        callback=_version_callback,
+        is_eager=True,
+        help="Show version and exit.",
+    ),
+) -> None:
     try:
         from redup.autoupdate import check_for_updates
 
