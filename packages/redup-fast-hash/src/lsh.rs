@@ -43,21 +43,14 @@ pub fn find_simhash_candidates(
             let band_val = ((fingerprint >> (band * 16)) & 0xFFFF) as u64;
             let key = (tid << 32) | ((band as u64) << 16) | band_val;
 
-            if let Some(other_indices) = buckets.get(&key) {
-                for &other_index in other_indices {
-                    let other_line_count = items[other_index].3;
-                    let diff = if line_count >= other_line_count {
-                        line_count - other_line_count
-                    } else {
-                        other_line_count - line_count
-                    };
-                    if diff <= max_line_diff {
-                        let pair_key = ((other_index as u64) << 32) | (index as u64);
-                        *band_hits.entry(pair_key).or_insert(0) += 1;
-                    }
+            let bucket = buckets.entry(key).or_default();
+            for &other_index in bucket.iter() {
+                if line_count.abs_diff(items[other_index].3) <= max_line_diff {
+                    let pair_key = ((other_index as u64) << 32) | (index as u64);
+                    *band_hits.entry(pair_key).or_insert(0) += 1;
                 }
             }
-            buckets.entry(key).or_default().push(index);
+            bucket.push(index);
         }
     }
 
@@ -142,6 +135,31 @@ mod tests {
         ];
         let candidates = find_simhash_candidates(&items, 2, 4, 4);
         assert!(!candidates.contains_key(&0));
+    }
+
+    #[test]
+    fn simhash_keeps_boundary_pairs_sorted_and_separates_groups() {
+        let items = vec![
+            (0, 0, ".rs".to_string(), 10),
+            (1, 0, ".rs".to_string(), 6),
+            (2, 0, ".rs".to_string(), 14),
+            (3, 0, ".py".to_string(), 10),
+            (4, 1, ".rs".to_string(), 10),
+        ];
+        let pairs = find_simhash_candidates(&items, 4, 4, 4);
+        assert_eq!(pairs, HashMap::from([(0, vec![1, 2])]));
+        let relaxed = find_simhash_candidates(&items, 3, 4, 4);
+        assert_eq!(
+            relaxed,
+            HashMap::from([(0, vec![1, 2, 4]), (1, vec![4]), (2, vec![4])])
+        );
+    }
+
+    #[test]
+    fn simhash_requires_a_prior_peer() {
+        assert!(find_simhash_candidates(&[], 1, 0, 4).is_empty());
+        let single = [(0, 1, "rs".to_string(), 10)];
+        assert!(find_simhash_candidates(&single, 1, 0, 4).is_empty());
     }
 
     #[test]
