@@ -44,19 +44,8 @@ pub fn clean_code_for_fuzzy(text: &str) -> String {
             continue;
         }
 
-        // Line comment //
-        if b == b'/' && i + 1 < len && bytes[i + 1] == b'/' {
-            i += 2;
-            while i < len && bytes[i] != b'\n' {
-                i += 1;
-            }
-            out.push(' ');
-            continue;
-        }
-
-        // Line comment #
-        if b == b'#' {
-            i += 1;
+        // Line comment // or #
+        if b == b'#' || (b == b'/' && i + 1 < len && bytes[i + 1] == b'/') {
             while i < len && bytes[i] != b'\n' {
                 i += 1;
             }
@@ -331,6 +320,24 @@ mod tests {
                 "source: {source:?}"
             );
         }
+    }
+
+    #[test]
+    fn line_comments_stop_before_newlines_and_respect_other_tokens() {
+        for marker in ["#", "//"] {
+            for (tail, expected) in [
+                ("", "a "),
+                ("\n", "a \n"),
+                ("😀\r\nβ", "a \nβ"),
+                ("'//ignored' # more\nz", "a \nz"),
+            ] {
+                let input = format!("a{marker}{tail}");
+                assert_eq!(clean_code_for_fuzzy(&input), expected, "{input:?}");
+            }
+        }
+        assert_eq!(clean_code_for_fuzzy("a/b/"), "a/b/");
+        assert_eq!(clean_code_for_fuzzy("/* # // */z"), " z");
+        assert_eq!(clean_code_for_fuzzy("'#' + \"//\""), " STR  +  STR ");
     }
 
     #[test]
