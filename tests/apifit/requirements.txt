@@ -1,0 +1,2 @@
+# Optional ApiFit compatibility profile, installed from an approved wheel source.
+apifit==0.4.1
