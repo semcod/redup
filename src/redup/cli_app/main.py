@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import warnings
 from pathlib import Path
 from typing import Literal
@@ -42,6 +43,7 @@ def _version_callback(value: bool) -> None:
 
 @app.callback()
 def _main_callback(
+    ctx: typer.Context,
     version: bool = typer.Option(
         False,
         "--version",
@@ -51,12 +53,34 @@ def _main_callback(
         help="Show version and exit.",
     ),
 ) -> None:
+    if ctx.invoked_subcommand in {"ask", "api-registry"}:
+        return
     try:
         from redup.autoupdate import check_for_updates
 
         check_for_updates("redup")
     except Exception:
         pass
+
+
+@app.command("api-registry")
+def api_registry() -> None:
+    """Print the bounded natural-language CLI profile."""
+    from redup.cli_app.ask import registry
+
+    typer.echo(json.dumps(registry(), ensure_ascii=False))
+
+
+@app.command("ask")
+def ask_command(prompt: str = typer.Argument(...), min_lines: int | None = typer.Option(None, "--min-lines", min=1)) -> None:
+    """Preview a duplicate scan or dry-run refactoring task proposal in PL/EN."""
+    from redup.cli_app.ask import preview
+
+    try:
+        result = preview(prompt, min_lines=min_lines)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(result, ensure_ascii=False))
 
 
 OutputFormat = Literal["json", "yaml", "toon", "markdown", "all", "enhanced", "code2llm"]
