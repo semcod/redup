@@ -1,0 +1,75 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-036",
+  "summary": "Refresh compatible minor/patch uv.lock dependencies (PLF-20329)",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-036/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "uv.lock"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "1b915acf0f8295c19d3c9a34a2f1ade4716a9c82",
+    "targetBranch": "main",
+    "outcome": "Refresh goal==2.2.14 and 19 compatible minor/patch packages (aiohttp, anyio, ast-serialize, certifi, cffi, charset-normalizer, click, coverage, gitpython, httpx, idna, iniconfig, librt, markupsafe, mypy, mypy-extensions, pytest, ruff, yarl) in uv.lock without major bumps (PLF-20329).",
+    "nonGoals": [
+      "Editing pyproject.toml, source code, or performing major dependency bumps",
+      "Merging or approving pull requests without independent Validator review"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxAffectedComponents": 1,
+      "maxImplementationFiles": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Advance only compatible non-major dependency pins and goal==2.2.14 in uv.lock via uv lock --upgrade-package; no code, API, or schema changes.",
+      "components": [
+        {
+          "name": "python-lockfile",
+          "paths": [
+            "uv.lock"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket-036 merge commit on main to restore 1b915acf0f8295c19d3c9a34a2f1ade4716a9c82."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "goal dependencies --catalog .github/internal-dependencies.json --check",
+          "./project/governance-check.sh --base origin/main --head HEAD",
+          "wellman check",
+          "PYTHONPATH=src:. python -m pytest -q"
+        ],
+        "evidence": "project/ticket-036/README.md"
+      }
+    ]
+  }
+}
