@@ -154,12 +154,25 @@ def test_empty_map_json():
     data = json.loads(output)
     assert data["summary"]["total_groups"] == 0
     assert data["groups"] == []
+    assert data["stats"]["scan_status"] == "INCOMPLETE"
 
 
 def test_empty_map_toon():
     dm = DuplicationMap()
     output = to_toon(dm)
     assert "0 groups" in output
+    assert output.splitlines()[0].endswith(" | INCOMPLETE")
+    assert "scan_status:   INCOMPLETE" in output
+
+
+def test_complete_scan_status_json_and_toon():
+    dm = _sample_map()
+    data = json.loads(to_json(dm))
+    assert data["stats"]["scan_status"] == "COMPLETE"
+
+    output = to_toon(dm)
+    assert not output.splitlines()[0].endswith(" | INCOMPLETE")
+    assert "scan_status:   COMPLETE" in output
 
 
 # ── New toon sections tests ─────────────────────────────────────────

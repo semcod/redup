@@ -10,12 +10,18 @@ from pathlib import Path
 from redup.core.models import DuplicateGroup, DuplicateType, DuplicationMap
 
 
+def _scan_status(dup_map: DuplicationMap) -> str:
+    """Return scan completeness status so zero-file runs never look clean."""
+    return "INCOMPLETE" if dup_map.stats.files_scanned == 0 else "COMPLETE"
+
+
 def _render_header(dup_map: DuplicationMap) -> list[str]:
     """Render TOON header with project summary."""
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    status_suffix = " | INCOMPLETE" if _scan_status(dup_map) == "INCOMPLETE" else ""
     return [
         f"# redup/duplication | {dup_map.total_groups} groups "
-        f"| {dup_map.stats.files_scanned}f {dup_map.stats.total_lines}L | {now}",
+        f"| {dup_map.stats.files_scanned}f {dup_map.stats.total_lines}L | {now}{status_suffix}",
         "",
     ]
 
@@ -24,6 +30,7 @@ def _render_summary(dup_map: DuplicationMap) -> list[str]:
     """Render summary statistics."""
     return [
         "SUMMARY:",
+        f"  scan_status:   {_scan_status(dup_map)}",
         f"  files_scanned: {dup_map.stats.files_scanned}",
         f"  total_lines:   {dup_map.stats.total_lines}",
         f"  dup_groups:    {dup_map.total_groups}",
