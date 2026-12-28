@@ -1,0 +1,40 @@
+{
+  "schema": "atlas.r635.k01.redup-push-ci-root-cause/v1",
+  "generated_at": "2026-12-28T17:54:00Z",
+  "release": "Atlas r6.35",
+  "track": "K01",
+  "ticket": "ticket-038",
+  "repository": "semcod/redup",
+  "source_revision": "de17cb5a09035babb246a2bcf8836427ebe1d6f0",
+  "execution_authority": false,
+  "auto_import": false,
+  "governance_checks_weakened": false,
+  "managed_hashes_edited": false,
+  "pr54_reporter_code_modified": false,
+  "root_cause": {
+    "error_code": "GOV-SYNC-001",
+    "packaging_code": "GOV-PACKAGING-003",
+    "exit_code": 3,
+    "location": "wellmanifest_governance.py:173 (pytest_sessionstart, before test collection)",
+    "triggering_ticket": "ticket-008",
+    "merged_pr": 13,
+    "merged_at": "2026-09-28T16:39:34Z",
+    "merged_head_sha": "5156def1ddbf2a726d448455ce3dbbcd08f5b44e",
+    "merge_commit_sha": "1f81dee2b4600c36452555ad37ad11aa6327b07f",
+    "receipt_ref": "receipt:github-pr:semcod/redup:13",
+    "explanation": "project/ticket-008/intent.json is the sole ticket on main declaring delivery.standardAdoption, yet project/ticket-008/README.md remained Status: IN_PROGRESS / Workflow state: PUBLICATION. Locally .git/new-project/terminal-receipts.json masks it as historical_tickets. On fresh GitHub Actions push runners (no local receipts, base == HEAD, changed == []), governance_check.py:4640 falls back to active tickets including ticket-008, causing atomic_standard_adoption_paths() to fail GOV-SYNC-001 before pytest collects tests."
+  },
+  "observed_pr_vs_push_pairs": [
+    { "pr": 54, "pr_run_id": 52319133738, "pr_conclusion": "success", "push_run_id": 52319584889, "push_conclusion": "failure", "push_sha": "de17cb5a09035babb246a2bcf8836427ebe1d6f0" },
+    { "pr": 53, "pr_run_id": 51132033091, "pr_conclusion": "success", "push_run_id": 51132737797, "push_conclusion": "failure", "push_sha": "d171cb8b10bfdd50fcbc4d151c87fd58c8092368" },
+    { "pr": 52, "pr_run_id": 50614671032, "pr_conclusion": "success", "push_run_id": 50615813330, "push_conclusion": "failure", "push_sha": "1b915acf0f8295c19d3c9a34a2f1ade4716a9c82" },
+    { "pr": 50, "pr_run_id": 49811561580, "pr_conclusion": "success", "push_run_id": 49811701688, "push_conclusion": "failure", "push_sha": "c0e37f90126ac38592cda6c5e4120b274720dbde" },
+    { "pr": 49, "pr_run_id": 49800843892, "pr_conclusion": "success", "push_run_id": 49801811674, "push_conclusion": "failure", "push_sha": "619568ec10caeb8c8ba24db27826018f8d60aca9" },
+    { "pr": 48, "pr_run_id": 48017743957, "pr_conclusion": "success", "push_run_id": 48018832701, "push_conclusion": "failure", "push_sha": "c765a7c02a80cdb16a5e7d4834523e0a520d4361" }
+  ],
+  "remediation": {
+    "action": "Update project/ticket-008/README.md projection from IN_PROGRESS/PUBLICATION to DONE/VERIFIED referencing merged PR #13 (1f81dee2b4600c36452555ad37ad11aa6327b07f, receipt:github-pr:semcod/redup:13).",
+    "verification_plan": "Run project/governance-check.sh and full pytest with wellmanifest_governance enabled locally, pass PR test (3.10) and test (3.13), merge via independent Validator, then verify the live push Locked tests workflow run on main."
+  },
+  "historical_note": "Prior ticket-007 was closed with the same historical projection pattern during PR #13 adoption; no new review or approval authority is asserted for ticket-008."
+}
