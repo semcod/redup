@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: wellmanifest/docs
-          ref: 0714f71462202788e6b775ed145e9e61a7d5c366 # merged docs checker 0.6.0
+          ref: 3c44d73f5c8c80d4db7c46777b9fc82439343d3f
           path: .docs-standard
           token: ${{ github.token }}
           persist-credentials: false
@@ -65,7 +65,7 @@ jobs:
           DOCS_BASE: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
-          args=(--root . --standard-revision 0714f71462202788e6b775ed145e9e61a7d5c366 --managed-copies .new-project-standard/trusted-document-copies.json)
+          args=(--root . --standard-revision 3c44d73f5c8c80d4db7c46777b9fc82439343d3f --managed-copies .new-project-standard/trusted-document-copies.json)
           if [[ -n "$DOCS_BASE" ]]; then args+=(--base "$DOCS_BASE"); fi
           python .docs-standard/docs/standard/check.py "${args[@]}"
       - run: python -m pip install uv
