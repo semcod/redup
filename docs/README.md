@@ -210,6 +210,7 @@ pytest
 <!-- code2docs:end -->
 
 - [Aktualizacja zależności wewnętrznych](information/internal-dependencies.md) — lockfile, testy i codzienny audyt.
+- [Atlas r6.35 K01: przyczyna GOV-SYNC-001 na push CI i zamknięcie projekcji ticket-008](analysis/atlas-r635-k01-redup-push-ci-root-cause.md) ([raport JSON](analysis/atlas-r635-k01-redup-push-ci-root-cause.report.json)).
 
 ## Przewodniki operacyjne
 
