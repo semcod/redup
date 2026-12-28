@@ -129,6 +129,7 @@ def duplication_map_to_dict(
         "project_path": dup_map.project_path,
         "stats": {
             "files_scanned": dup_map.stats.files_scanned,
+            "scan_status": "INCOMPLETE" if dup_map.stats.files_scanned == 0 else "COMPLETE",
             "total_lines": dup_map.stats.total_lines,
             "total_blocks": dup_map.stats.total_blocks,
             "scan_time_ms": round(dup_map.stats.scan_time_ms, 1),
