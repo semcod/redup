@@ -1,0 +1,179 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "semcod-redup",
+  "version": "1.0.0",
+  "repository": "https://github.com/semcod/redup",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "hash_code_block",
+      "uri": "proc://semcod-redup/hash-code-block/v1",
+      "description": "Compute a 16-hex-char exact hash over normalized code block text.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/redup/core/hasher.py:hash_block",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{16}$"
+      }
+    },
+    {
+      "id": "hash_code_block_structural",
+      "uri": "proc://semcod-redup/hash-code-block-structural/v1",
+      "description": "Compute a 16-hex-char structural hash over deeply normalized code block text.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/redup/core/hasher.py:hash_block_structural",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{16}$"
+      }
+    },
+    {
+      "id": "normalize_ast_text",
+      "uri": "proc://semcod-redup/normalize-ast-text/v1",
+      "description": "Normalize source text into identifier-stripped AST representation string.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/redup/core/ast_normalizer.py:normalize_ast_text",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "normalize_extensions",
+      "uri": "proc://semcod-redup/normalize-extensions/v1",
+      "description": "Normalize a comma-separated string or list of file extensions into canonical dotted suffixes.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/redup/core/config.py:normalize_extensions",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "anyOf": [
+          {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    {
+      "id": "render_sample_redup_toml",
+      "uri": "proc://semcod-redup/render-sample-redup-toml/v1",
+      "description": "Render the sample redup.toml configuration document text.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/redup/core/config.py:create_sample_redup_toml",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    {
+      "id": "get_default_report_filename",
+      "uri": "proc://semcod-redup/get-default-report-filename/v1",
+      "description": "Return the default report filename with optional suffix.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "src/redup/config.py:get_default_filename",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "suffix": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  ]
+}
